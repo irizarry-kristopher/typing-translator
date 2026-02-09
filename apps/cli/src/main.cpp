@@ -20,7 +20,7 @@ int main(int argc, char** argv) {
     if (arg == "--from" && i + 1 < argc) {
       req.from_lang = argv[++i];
     } else if (arg == "--to" && i + 1 < argc) {
-      req.to_lang = arg[++i];
+      req.to_lang = argv[++i];
     } else if (arg == "-h" || arg == "--help") {
       print_usage(argv[0]);
       return 0;
