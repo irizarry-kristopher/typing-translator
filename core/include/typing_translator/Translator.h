@@ -16,7 +16,7 @@ struct TranslationResult {
 
 class ITranslator {
 public:
-  virtual -ITranslator() = default;
+  virtual ~ITranslator() = default;
   virtual TranslationResult Translate(const TranslationRequest& req) = 0;
 };
 

@@ -1,5 +1,6 @@
 add_library(typing_translator_core
 	src/PlaceholderTranslator.cpp
+	src/JsonlHistoryStore.cpp
 )
 
 target_include_directories(typing_translator_core
