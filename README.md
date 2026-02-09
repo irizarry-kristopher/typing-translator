@@ -1,10 +1,10 @@
-#typing-translator
+# typing-translator
 
 Incremental project: start with a CLI translator, then evolve into a desktop app.
 
 ## MVP (current)
 - Read text from stdin
-Output a "translated" version (placeholder for now)
+- Output a "translated" version (placeholder for now)
 - Store history for later (SQLite)
 
 ## Notes on saftey / scope
