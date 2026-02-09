@@ -25,3 +25,8 @@ compile_commands.json
 
 # Logs
 *.log
+
+# App artifacts
+history*.jsonl
+*.db
+
