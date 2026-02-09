@@ -30,7 +30,7 @@ static std::string json_escape(const std::string& s) {
   for (char c : s) {
     switch(c) {
       case '\\': out += "\\\\"; break;
-      case '""': out += "\\\""; break;
+      case '"': out += "\\\""; break;
       case '\n': out += "\\n"; break;
       case '\r': out += "\\r"; break;
       case '\t': out += "\\t"; break;
@@ -54,7 +54,7 @@ bool JsonlHistoryStore::Append(const TranslationRequest& req, const TranslationR
 
   // One JSON object per line.
   ofs << "{"
-      << "\ts\":\"" << utc_now_iso8601() << "\","
+      << "\"ts\":\"" << utc_now_iso8601() << "\","
       << "\"from\":\"" << json_escape(req.from_lang) << "\","
       << "\"to\":\"" << json_escape(req.to_lang) << "\","
       << "\"original\":\"" << json_escape(req.text) << "\","
