@@ -1,16 +1,27 @@
+# Build output
 /build/
 /cmake-build-*/
 /out/
+
+# CMake
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
 Makefile
 compile_commands.json
+
+# Editors/OS
 .vscode/
 .idea/
 .DS_Store
+
+# Linux
 .so
 .a
 .o
+
+# Windows
 .exe
+
+# Logs
 *.log
