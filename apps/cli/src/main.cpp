@@ -1,10 +1,12 @@
 #include <iostream>
 #include <string>
 #include <memory>
+#include <cstdlib>
 
 #include "typing_translator/PlaceholderTranslator.h"
 #include "typing_translator/Translator.h"
 #include "typing_translator/JsonlHistoryStore.h"
+#include "typing_translator/GoogleTranslateV2Translator.h"
 
 static void print_usage(const char* prog) {
   std::cout
@@ -21,6 +23,15 @@ static void print_usage(const char* prog) {
     << "  " << prog << " --from en --to es\n"
     << "  " << prog << " --from en --to es --history out.json\n"
     << "  " << prog << " --no-store\n";
+}
+
+
+static std::unique_ptr<typing_translator::ITranslator> make_translator() {
+  const char* key = std::getenv("GOOGLE_TRANSLATE_API_KEY");
+  if (key && *key) {
+    return std::make_unique<typing_translator::GoogleTranslateV2Translator>(std::string(key));
+  }
+  return std::make_unique<typing_translator::PlaceholderTranslator>();
 }
 
 int main(int argc, char** argv) {
@@ -50,9 +61,8 @@ int main(int argc, char** argv) {
       return 2;
     }
   }
-
-  typing_translator::PlaceholderTranslator translator;
   
+  auto translator = make_translator();  
   std::unique_ptr<typing_translator::IHistoryStore> history;
   if (store_history) {
     history = std::make_unique<typing_translator::JsonlHistoryStore>(history_path);
@@ -65,7 +75,7 @@ int main(int argc, char** argv) {
   std::string line;
   while (std::getline(std::cin, line)) {
     req.text = line;
-    const auto out = translator.Translate(req);
+    const auto out = translator->Translate(req);
     if (history) {
       std::string err;
       if (!history->Append(req, out, &err)) {
